@@ -1,0 +1,557 @@
+/* =====================================================================
+   Valieri Odontologia
+   ---------------------------------------------------------------------
+   A página é escura de propósito: a peça que atravessa o site é uma arcada
+   em resina transparente, e resina transparente só brilha contra o escuro.
+   Todo o resto — vidro, aura, filete — existe para não competir com ela.
+   ===================================================================== */
+
+/* ---------- 1. Fundamentos ------------------------------------------- */
+
+:root {
+  --tinta:   #060B14;
+  --tinta-2: #0A1524;
+  --texto:   #E9F2F8;
+  --fraco:   #8FA6BA;
+
+  --ciano: #46E0E8;
+  --azul:  #5A8DFF;
+  --brilho: linear-gradient(115deg, #6FEAF0 0%, #46E0E8 30%, #5A8DFF 100%);
+
+  --vidro: rgba(255, 255, 255, 0.045);
+  --vidro-forte: rgba(255, 255, 255, 0.075);
+  --linha: rgba(255, 255, 255, 0.10);
+  --linha-forte: rgba(255, 255, 255, 0.18);
+
+  --display: "Sora", system-ui, "Segoe UI", sans-serif;
+  --corpo: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+
+  --margem: clamp(1.25rem, 5vw, 5.5rem);
+  --largura: 1240px;
+  --curva: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--texto);
+  font-family: var(--corpo);
+  font-size: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+  line-height: 1.65;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--ciano); color: #04121A; }
+
+:focus-visible {
+  outline: 2px solid var(--ciano);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.pular {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--texto); color: var(--tinta);
+  padding: 0.9rem 1.4rem; font-size: 0.85rem; border-radius: 0 0 12px 0;
+}
+.pular:focus { left: 0; }
+
+/* Entrada dos blocos. A marca .js-movimento entra no <head>, antes da
+   primeira pintura, para nada piscar; o main.js é quem revela. */
+.js-movimento .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(8px);
+  transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.24, 1),
+              transform 0.9s cubic-bezier(0.22, 0.61, 0.24, 1),
+              filter 0.9s ease-out;
+}
+.reveal.is-vista { opacity: 1; transform: none; filter: blur(0); }
+.reveal.is-limpo { filter: none; }   /* tira a camada de composição da GPU */
+
+/* ---------- 2. O fundo: aura, grade e a arcada ------------------------ */
+
+.arcada {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;                        /* o arcada.js acende quando carrega */
+  transition: opacity 1.2s ease;
+}
+.arcada.is-pronta { opacity: 1; }
+
+/*
+  A aura é o que segura a cena enquanto — ou caso — a arcada não carregue.
+  São três clarões de tamanhos diferentes, mais uma grade fininha: sozinhos
+  eles já fazem um fundo apresentável, e é isso que torna o 3D opcional.
+*/
+.aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 40% at 62% 12%, rgba(70, 224, 232, 0.16), transparent 70%),
+    radial-gradient(46% 44% at 18% 32%, rgba(90, 141, 255, 0.16), transparent 70%),
+    radial-gradient(70% 60% at 50% 108%, rgba(70, 224, 232, 0.10), transparent 70%),
+    linear-gradient(180deg, #071021 0%, var(--tinta) 45%, #04080F 100%);
+}
+.aura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Grade de 64px. Sem ela o degradê faz faixas em tela de 8 bits. */
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(72% 60% at 50% 30%, #000 30%, transparent 100%);
+}
+
+main, .topo, .rodape, .boia { position: relative; z-index: 2; }
+
+/* ---------- 3. Topo ---------------------------------------------------- */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 0.9rem var(--margem);
+  background: rgba(6, 11, 20, 0.62);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.topo__sinal {
+  width: 12px; height: 12px;
+  border-radius: 50% 50% 50% 4px;
+  background: var(--brilho);
+  box-shadow: 0 0 16px rgba(70, 224, 232, 0.65);
+}
+
+.topo__nav { display: flex; gap: clamp(1rem, 2.4vw, 2rem); margin-left: auto; }
+.topo__nav a {
+  font-size: 0.9rem;
+  color: var(--fraco);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.topo__nav a:hover { color: var(--texto); }
+
+/* ---------- 4. Botões -------------------------------------------------- */
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95em 1.7em;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--vidro);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
+              background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.pilula:hover {
+  transform: translateY(-2px);
+  background: var(--vidro-forte);
+  border-color: var(--linha-forte);
+}
+
+.pilula--cheia {
+  background: var(--brilho);
+  border-color: transparent;
+  color: #04121A;
+  font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(70, 224, 232, 0.6);
+}
+.pilula--cheia:hover {
+  background: var(--brilho);
+  box-shadow: 0 16px 40px -12px rgba(70, 224, 232, 0.75);
+}
+
+.pilula--fina { padding: 0.65em 1.3em; font-size: 0.85rem; }
+
+/* ---------- 5. Texto --------------------------------------------------- */
+
+.titulo {
+  margin: 0 0 1.1rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+/* A palavra que brilha: degradê recortado pelo próprio texto. */
+.brilha {
+  background: var(--brilho);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.linha { margin: 0; max-width: 46ch; color: var(--fraco); }
+
+/* ---------- 6. Abertura ------------------------------------------------ */
+
+.heroi {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(4rem, 13vh, 9rem) var(--margem) clamp(4rem, 10vh, 7rem);
+  min-height: 84svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroi__titulo {
+  margin: 0 0 1.6rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7.4vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  max-width: 16ch;
+}
+
+.heroi__linha {
+  margin: 0 0 2.4rem;
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+  color: var(--fraco);
+}
+
+.heroi__acoes { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+  margin: clamp(3rem, 8vh, 5rem) 0 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--linha);
+}
+.marcas dt {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ciano);
+}
+.marcas dd { margin: 0.35rem 0 0; color: var(--fraco); font-size: 0.95rem; }
+
+/* ---------- 7. Blocos -------------------------------------------------- */
+
+.bloco {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(4rem, 11vh, 8rem) var(--margem);
+}
+.bloco__cabeca { max-width: 40ch; margin-bottom: clamp(2.2rem, 5vw, 3.4rem); }
+
+/* ---------- 8. Cartões de tecnologia ---------------------------------- */
+
+.cartoes {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+}
+
+.cartao {
+  position: relative;
+  padding: clamp(1.6rem, 2.4vw, 2.2rem);
+  border-radius: var(--curva);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02) 55%);
+  border: 1px solid var(--linha);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1), border-color 0.4s ease;
+}
+/* O fio de luz na borda de cima é o que tira o cartão da cara de caixa. */
+.cartao::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 12%; right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 235, 255, 0.75), transparent);
+}
+.cartao:hover { transform: translateY(-4px); border-color: var(--linha-forte); }
+
+.cartao__num {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  background: var(--brilho);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cartao h3 {
+  margin: 0.9rem 0 0.6rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.16rem;
+  letter-spacing: -0.02em;
+}
+.cartao p { margin: 0; color: var(--fraco); font-size: 0.96rem; }
+
+/* ---------- 9. Lista de tratamentos ----------------------------------- */
+
+/* A lista não ocupa a largura toda: a metade direita é o corredor por onde a
+   arcada passa, e texto sem fundo em cima dela fica ilegível. */
+.lista-trat {
+  list-style: none;
+  margin: 0; padding: 0;
+  max-width: 46rem;
+  border-top: 1px solid var(--linha);
+}
+.lista-trat li { border-bottom: 1px solid var(--linha); }
+.lista-trat a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem) 0.4rem;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.02em;
+  transition: padding 0.35s cubic-bezier(0.2, 0.7, 0.3, 1), color 0.35s ease;
+}
+.lista-trat a:hover, .lista-trat a:focus-visible { padding-left: 1.4rem; }
+.lista-trat a:hover span, .lista-trat a:focus-visible span {
+  background: var(--brilho);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* a seta é desenhada em CSS: dois filetes, sem SVG e sem fonte de ícone */
+.lista-trat i {
+  position: relative;
+  width: 26px; height: 10px;
+  flex: 0 0 auto;
+  opacity: 0.45;
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.lista-trat i::before,
+.lista-trat i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  background: currentColor;
+}
+.lista-trat i::before { top: 50%; left: 0; height: 1px; }
+.lista-trat i::after {
+  top: 50%; width: 9px; height: 1px;
+  transform-origin: right center;
+  transform: rotate(-40deg) translateY(-0.5px);
+}
+.lista-trat a:hover i { opacity: 1; transform: translateX(6px); color: var(--ciano); }
+
+/* ---------- 10. Passos ------------------------------------------------- */
+
+.passos {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  counter-reset: passo;
+}
+.passo {
+  position: relative;
+  padding-top: 2.6rem;
+  border-top: 1px solid var(--linha);
+  counter-increment: passo;
+}
+.passo::before {
+  content: counter(passo);
+  position: absolute;
+  top: 1.1rem; left: 0;
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ciano);
+}
+.passo::after {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0;
+  width: 42px; height: 2px;
+  background: var(--brilho);
+}
+.passo h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.passo p { margin: 0; color: var(--fraco); font-size: 0.97rem; }
+
+/* ---------- 11. A clínica ---------------------------------------------- */
+
+.clinica__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border-radius: calc(var(--curva) + 8px);
+  border: 1px solid var(--linha);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.clinica__acoes { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+.contatos { margin: 0; display: grid; gap: 1.3rem; }
+.contatos dt {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ciano);
+}
+.contatos dd { margin: 0.3rem 0 0; font-size: 1.05rem; }
+.contatos a { text-decoration: none; border-bottom: 1px solid var(--linha-forte); }
+.contatos a:hover { border-bottom-color: var(--ciano); }
+
+/* ---------- 12. Rodapé ------------------------------------------------- */
+
+.rodape {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vh, 5rem) var(--margem) clamp(2rem, 4vh, 3rem);
+  border-top: 1px solid var(--linha);
+  font-size: 0.92rem;
+}
+.rodape__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: clamp(1.6rem, 4vw, 3rem);
+}
+.rodape__marca {
+  margin: 0 0 0.7rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+.rodape__marca span { font-weight: 300; color: var(--fraco); }
+.rodape__titulo {
+  margin: 0 0 0.6rem;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ciano);
+}
+.rodape__linha { margin: 0 0 0.5rem; color: var(--fraco); line-height: 1.8; }
+.rodape__linha a { text-decoration: none; border-bottom: 1px solid var(--linha); }
+.rodape__linha a:hover { border-bottom-color: currentColor; }
+
+.legal {
+  margin: clamp(2.4rem, 5vw, 3.4rem) 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linha);
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: rgba(143, 166, 186, 0.75);
+  max-width: 86ch;
+}
+.legal p { margin: 0 0 0.7rem; }
+.legal strong { color: var(--texto); font-weight: 500; }
+
+.rodape__fim {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--linha);
+  font-size: 0.78rem;
+  color: rgba(143, 166, 186, 0.7);
+}
+.rodape__credito a { text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ---------- 13. Boia --------------------------------------------------- */
+
+.boia {
+  position: fixed;
+  right: clamp(0.9rem, 2.2vw, 1.8rem);
+  bottom: clamp(0.9rem, 2.2vw, 1.8rem);
+  z-index: 60;
+  width: 3.2rem; height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brilho);
+  color: #04121A;
+  box-shadow: 0 12px 34px -10px rgba(70, 224, 232, 0.7);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.boia:hover { transform: translateY(-3px) scale(1.05); }
+
+/* ---------- 14. Telas estreitas --------------------------------------- */
+
+@media (max-width: 900px) {
+  .topo__nav { display: none; }
+  .clinica__grade { grid-template-columns: 1fr; }
+  .heroi { min-height: 0; padding-top: clamp(3rem, 8vh, 5rem); }
+  .heroi__titulo { max-width: none; }
+}
+
+/* ---------- 15. Movimento reduzido ------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-movimento .reveal, .reveal.is-vista {
+    opacity: 1; transform: none; filter: none; transition: none;
+  }
+  .pilula:hover, .cartao:hover, .boia:hover { transform: none; }
+  .arcada { transition: none; }
+}

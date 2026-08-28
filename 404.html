@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada — Valieri Odontologia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060B14">
+
+<!-- Os caminhos aqui começam na RAIZ de propósito: esta página aparece em
+     qualquer endereço errado, inclusive /uma/pasta/funda/, e caminho relativo
+     quebraria o CSS lá. Vale para o site publicado na raiz do domínio. -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@300;400&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+
+<script>
+/* Só para a prévia no GitHub Pages. Lá o site mora em /<repositório>/, então
+   os caminhos a partir da raiz — que são os corretos no domínio final, e o
+   motivo de esta página usá-los — apontam para fora dele e o 404 aparece sem
+   estilo. Em produção a condição é falsa e nada disso roda. */
+if (location.hostname.endsWith('.github.io')) {
+  var raiz = '/' + location.pathname.split('/')[1];
+  document.head.insertAdjacentHTML('beforeend',
+    '<link rel="stylesheet" href="' + raiz + '/css/style.css">' +
+    '<link rel="icon" href="' + raiz + '/favicon.svg" type="image/svg+xml">');
+  addEventListener('DOMContentLoaded', function () {
+    ['/js/dados.js', '/js/main.js'].forEach(function (caminho) {
+      var s = document.createElement('script');
+      s.src = raiz + caminho;
+      document.body.appendChild(s);
+    });
+    document.querySelectorAll('a[href="/"]').forEach(function (a) { a.href = raiz + '/'; });
+  });
+}
+</script>
+
+<style>
+  .erro { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+</style>
+</head>
+
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="aura" aria-hidden="true"></div>
+
+<main id="conteudo">
+  <section class="heroi erro">
+    <h1 class="heroi__titulo">
+      Este endereço<br>
+      <span class="brilha">não existe.</span>
+    </h1>
+
+    <p class="heroi__linha">
+      O link saiu do ar ou veio com um caractere a mais.
+      A clínica continua na Av. Mato Grosso, 2047.
+    </p>
+
+    <div class="heroi__acoes">
+      <a class="pilula pilula--cheia" href="/">Voltar ao início</a>
+      <a class="pilula" href="/" data-zap>Falar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<script src="/js/dados.js"></script>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

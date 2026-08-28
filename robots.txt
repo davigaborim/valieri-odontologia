@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://valieri.com.br/sitemap.xml

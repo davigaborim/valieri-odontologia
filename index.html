@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Valieri Odontologia — Campo Grande/MS</title>
+<meta name="description" content="Clínica odontológica na Av. Mato Grosso, 2047, Centro, Campo Grande/MS. Escaneamento intraoral, radiografia digital e planejamento em 3D: você vê o próprio dente na tela antes de decidir.">
+<link rel="canonical" href="https://valieri.com.br/">
+
+<meta name="theme-color" content="#060B14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valieri Odontologia — Campo Grande/MS">
+<meta property="og:description" content="Escaneamento intraoral, radiografia digital e planejamento em 3D. Av. Mato Grosso, 2047 — Centro.">
+<meta property="og:url" content="https://valieri.com.br/">
+<meta property="og:image" content="https://valieri.com.br/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  /* Marca o <html> antes da primeira pintura para os blocos já nascerem
+     invisíveis, sem piscar. Se o main.js não chegar em 2,5 s a marca sai
+     sozinha — senão uma falha de rede deixaria a página em branco. */
+  document.documentElement.classList.add("js-movimento");
+  window.__seguranca = setTimeout(function () {
+    document.documentElement.classList.remove("js-movimento");
+  }, 2500);
+</script>
+</head>
+
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- A arcada escaneada. Se o WebGL faltar, ou a tela for estreita, o canvas
+     some e o brilho em CSS do fundo segura a cena sozinho. -->
+<canvas class="arcada" id="arcada" data-modelo="models/arcada.glb" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="topo__marca" href="#" aria-label="Valieri Odontologia, início">
+    <span class="topo__sinal" aria-hidden="true"></span>
+    Valieri
+  </a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#tecnologia">Tecnologia</a>
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#clinica">A clínica</a>
+  </nav>
+  <a class="pilula pilula--fina" href="#clinica" data-zap>Agendar</a>
+</header>
+
+<main id="conteudo">
+
+  <!-- ================= ABERTURA ================= -->
+  <section class="heroi">
+    <h1 class="heroi__titulo reveal">
+      Antes de tratar,<br>
+      <span class="brilha">a gente enxerga.</span>
+    </h1>
+
+    <p class="heroi__linha reveal">
+      Escaneamento intraoral, radiografia digital e planejamento em três
+      dimensões. Você vê o próprio dente na tela antes de decidir qualquer coisa.
+    </p>
+
+    <div class="heroi__acoes reveal">
+      <a class="pilula pilula--cheia" href="#clinica" data-zap>Agendar avaliação</a>
+      <a class="pilula" href="#tecnologia">Ver como funciona</a>
+    </div>
+
+    <dl class="marcas reveal">
+      <div><dt>Av. Mato Grosso</dt><dd>2047 · Centro</dd></div>
+      <div><dt>Atendimento</dt><dd>a partir das 8h</dd></div>
+      <div><dt>Campo Grande</dt><dd>Mato Grosso do Sul</dd></div>
+    </dl>
+  </section>
+
+  <!-- ================= TECNOLOGIA ================= -->
+  <section class="bloco" id="tecnologia" aria-labelledby="t-tec">
+    <div class="bloco__cabeca">
+      <h2 class="titulo reveal" id="t-tec">A clínica é digital<br><span class="brilha">de ponta a ponta.</span></h2>
+      <p class="linha reveal">
+        Nada aqui depende de adivinhar. O que a gente vê, você vê junto — na
+        mesma tela, no mesmo dia.
+      </p>
+    </div>
+
+    <ul class="cartoes">
+      <li class="cartao reveal">
+        <span class="cartao__num" aria-hidden="true">01</span>
+        <h3>Escaneamento intraoral</h3>
+        <p>A arcada vira um modelo 3D em minutos. Sem massa de moldagem, sem
+           engasgo, sem repetir a moldeira porque bolhou.</p>
+      </li>
+      <li class="cartao reveal">
+        <span class="cartao__num" aria-hidden="true">02</span>
+        <h3>Radiografia digital</h3>
+        <p>Imagem na tela na hora, com dose de radiação menor que a do filme —
+           e sem sala escura para revelar nada.</p>
+      </li>
+      <li class="cartao reveal">
+        <span class="cartao__num" aria-hidden="true">03</span>
+        <h3>Planejamento em 3D</h3>
+        <p>O caso é montado no computador antes de encostar num dente. Você vê
+           as etapas e o prazo antes de começar.</p>
+      </li>
+      <li class="cartao reveal">
+        <span class="cartao__num" aria-hidden="true">04</span>
+        <h3>Cirurgia guiada</h3>
+        <p>O implante é instalado na posição que foi planejada, com guia feito
+           sob medida a partir do seu exame.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= TRATAMENTOS ================= -->
+  <section class="bloco" id="tratamentos" aria-labelledby="t-trat">
+    <div class="bloco__cabeca">
+      <h2 class="titulo reveal" id="t-trat">Tratamentos</h2>
+      <p class="linha reveal">
+        Toque no que você procura e a conversa já começa por ele.
+      </p>
+    </div>
+
+    <ul class="lista-trat">
+      <li class="reveal"><a href="#clinica" data-zap data-zap-servico="implantes"><span>Implantes</span><i aria-hidden="true"></i></a></li>
+      <li class="reveal"><a href="#clinica" data-zap data-zap-servico="ortodontia e alinhadores transparentes"><span>Ortodontia e alinhadores</span><i aria-hidden="true"></i></a></li>
+      <li class="reveal"><a href="#clinica" data-zap data-zap-servico="reabilitação oral"><span>Reabilitação oral</span><i aria-hidden="true"></i></a></li>
+      <li class="reveal"><a href="#clinica" data-zap data-zap-servico="prótese"><span>Prótese</span><i aria-hidden="true"></i></a></li>
+      <li class="reveal"><a href="#clinica" data-zap data-zap-servico="tratamento de canal"><span>Endodontia</span><i aria-hidden="true"></i></a></li>
+      <li class="reveal"><a href="#clinica" data-zap data-zap-servico="clareamento e estética"><span>Estética e clareamento</span><i aria-hidden="true"></i></a></li>
+    </ul>
+  </section>
+
+  <!-- ================= COMO FUNCIONA ================= -->
+  <section class="bloco" id="consulta" aria-labelledby="t-consulta">
+    <div class="bloco__cabeca">
+      <h2 class="titulo reveal" id="t-consulta">A primeira consulta,<br><span class="brilha">sem mistério.</span></h2>
+    </div>
+
+    <ol class="passos">
+      <li class="passo reveal">
+        <h3>Avaliação e escaneamento</h3>
+        <p>Exame clínico, imagens e o escaneamento da arcada. Uma hora, em média.</p>
+      </li>
+      <li class="passo reveal">
+        <h3>O plano na tela</h3>
+        <p>Você vê o que foi encontrado, as opções de tratamento, as etapas e o
+           prazo de cada uma. Sem compromisso de fechar nada ali.</p>
+      </li>
+      <li class="passo reveal">
+        <h3>O tratamento</h3>
+        <p>Com o plano aprovado, as sessões são marcadas de uma vez, com o
+           horário que cabe na sua semana.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= A CLÍNICA ================= -->
+  <section class="bloco clinica" id="clinica" aria-labelledby="t-clinica">
+    <div class="clinica__grade">
+      <div>
+        <h2 class="titulo reveal" id="t-clinica">Estamos no Centro,<br><span class="brilha">na Mato Grosso.</span></h2>
+        <p class="linha reveal">
+          Av. Mato Grosso, 2047 — Centro<br>
+          Campo Grande / MS · CEP 79020-200
+        </p>
+
+        <div class="clinica__acoes reveal">
+          <a class="pilula pilula--cheia" href="#clinica" data-zap>Falar no WhatsApp</a>
+          <a class="pilula" href="https://www.google.com/maps/search/?api=1&amp;query=Valieri+Odontologia+Av.+Mato+Grosso+2047+Campo+Grande+MS" target="_blank" rel="noopener">Abrir no mapa</a>
+        </div>
+      </div>
+
+      <dl class="contatos reveal">
+        <div>
+          <dt>Telefone</dt>
+          <dd><a href="tel:+556733210406" data-tel>(67) 3321-0406</a></dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href="#clinica" data-zap data-zap-texto="">(67) 99931-6023</a></dd>
+        </div>
+        <div>
+          <dt>Horário</dt>
+          <dd>Segunda a sexta, a partir das 8h</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape" id="rodape">
+  <div class="rodape__grade">
+    <div>
+      <p class="rodape__marca">Valieri <span>Odontologia</span></p>
+      <p class="rodape__linha">Av. Mato Grosso, 2047 — Centro<br>Campo Grande / MS</p>
+    </div>
+    <div>
+      <h2 class="rodape__titulo">Contato</h2>
+      <p class="rodape__linha">
+        <a href="tel:+556733210406" data-tel>(67) 3321-0406</a><br>
+        <a href="#clinica" data-zap data-zap-texto="WhatsApp ">WhatsApp (67) 99931-6023</a>
+      </p>
+    </div>
+    <div>
+      <h2 class="rodape__titulo">Atendimento</h2>
+      <p class="rodape__linha">Segunda a sexta<br>A partir das 8h</p>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       BLOCO LEGAL — não é rodapé decorativo.
+       A Resolução CFO-196/2019 e o Código de Ética Odontológica exigem que a
+       publicidade traga o nome do responsável técnico e o número do CRO.
+       Os campos abaixo são de preenchimento OBRIGATÓRIO antes de publicar.
+       ========================================================== -->
+  <div class="legal">
+    <p>
+      Responsável técnico: <strong>NOME DO PROFISSIONAL</strong> —
+      <strong>CRO/MS 0000</strong>. Clínica inscrita no CRO/MS sob o
+      nº <strong>0000</strong>.
+    </p>
+    <p>
+      Este site tem finalidade informativa. Nenhum conteúdo aqui promete
+      resultado, divulga preço ou substitui a avaliação clínica presencial.
+    </p>
+  </div>
+
+  <p class="rodape__fim">
+    <span>&copy; <span id="ano">2026</span> Valieri Odontologia</span>
+    <span class="rodape__credito">Site por <a href="https://velomkt.com.br" target="_blank" rel="noopener">Velo</a></span>
+  </p>
+</footer>
+
+<a class="boia" href="#clinica" data-zap aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29"/>
+  </svg>
+</a>
+
+<script src="js/dados.js"></script>
+<script src="js/tres.js" defer></script>
+<script src="js/arcada.js" defer></script>
+<script src="js/main.js" defer></script>
+
+<!-- Dados estruturados. Estáticos de propósito: é o que o Google lê para
+     montar o painel do lado direito da busca, e não pode depender de script. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "@id": "https://valieri.com.br/#clinica",
+  "name": "Valieri Odontologia",
+  "description": "Clínica odontológica em Campo Grande/MS, com escaneamento intraoral, radiografia digital e planejamento em 3D.",
+  "url": "https://valieri.com.br/",
+  "image": "https://valieri.com.br/images/og.jpg",
+  "telephone": "+55-67-3321-0406",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Mato Grosso, 2047",
+    "addressLocality": "Campo Grande",
+    "addressRegion": "MS",
+    "postalCode": "79020-200",
+    "addressCountry": "BR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -20.4529826, "longitude": -54.6006872 },
+  "areaServed": { "@type": "City", "name": "Campo Grande" },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  }],
+  "availableService": [
+    { "@type": "MedicalProcedure", "name": "Implantes dentários" },
+    { "@type": "MedicalProcedure", "name": "Ortodontia e alinhadores transparentes" },
+    { "@type": "MedicalProcedure", "name": "Reabilitação oral" },
+    { "@type": "MedicalProcedure", "name": "Prótese dentária" },
+    { "@type": "MedicalProcedure", "name": "Endodontia" }
+  ]
+}
+</script>
+</body>
+</html>
